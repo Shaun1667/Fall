@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ae316c7807599e4980d54fea34102cb, type: 3}
+  m_Name: HeroArt
+  m_EditorClassIdentifier: Assembly-CSharp::Carrot.Game.HeroArt
+  useHeroArt: 1
+  rabbitModelPrefab: {fileID: 7697699170767561902, guid: f7f37f92cf4b82f4387c29815a610642, type: 3}
+  goldenCarrotPrefab: {fileID: 1633594590531129052, guid: 489378e6808c1594eb4230cd37338003, type: 3}
+  rabbitScale: 2.5
+  umbrellaScale: 1.5
+  carrotScale: 1.7

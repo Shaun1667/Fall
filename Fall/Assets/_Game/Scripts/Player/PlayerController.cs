@@ -47,6 +47,7 @@ namespace Carrot.Player
         Collider _groundCollider;
         Collider _lastGroundCollider; // 코요테 점프 때도 밟고 있던 발판을 알게
         Vector3 _groundPoint;
+        float _surfaceVelocityX; // 서 있는 발판의 X 속도 (마지막 물리 스텝, 공중이면 0) — 보이는 것(달리기 동작)용
         float _coyoteTimer;
         float _groundIgnoreTimer;
 
@@ -91,6 +92,8 @@ namespace Carrot.Player
         /// <summary>활강 중인가 (편 우산 + A/D)</summary>
         public bool Gliding => _umbrellaOpen && !_isGrounded && Mathf.Abs(_moveInput) > 0.01f;
         public bool ControlLocked => _controlLocked;
+        /// <summary>서 있는 발판을 기준으로 한 좌우 속력 (m/s, 0 이상). 벽에 막혀 있거나 움직이는 발판에 가만히 타고 있으면 0. 보이는 것만 읽는다.</summary>
+        public float SurfaceRelativeSpeedX => Mathf.Abs(Velocity.x - _surfaceVelocityX);
 
         public event Action<PlayerState, PlayerState> StateChanged;
         public event Action Jumped;
@@ -202,6 +205,8 @@ namespace Carrot.Player
                 var standable = _groundCollider.GetComponentInParent<IStandable>();
                 standable?.OnStood(_groundPoint);
             }
+
+            _surfaceVelocityX = surf.x;
 
             // 3) 점프대 (우산 상태와 상관없이 정한 높이로)
             //    이전 점프 · 튕김으로 아직 힘차게 오르는 중이면 점프대가 작용하지 않는다 — 덮어쓰지 않게.
