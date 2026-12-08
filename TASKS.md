@@ -33,13 +33,42 @@
 - 점프대 무시 구간 단계별 (2026-12-07 사용자 "점프대 한번 점프하고 다른 점프대 판정 안되는 부분 JumpPadManager에 Inspector로 조절 가능하게 … 단계별로"): JumpPadTuning.Level.ignoreRiseShare(오르는 시간 중 무시 비율, 기본 65 % = 예전 0.35와 같음). JumpPadManager 인스펙터 표에 '무시 구간 %' · '무시 높이' 열. 일반 점프 뒤는 PlayerTuning.padReenableRiseFraction 그대로
 - 가시 안 우산 금지 (2026-12-07 사용자 "Thorns_-18_45 가시 안에서는 항상 우산을 못펼치게"): UmbrellaHazard.blockWhileInside — 켜면 영역 안에 있는 동안 착지 여부와 상관없이 우산을 못 폄(뒤집힘과 별개, 나가면 바로 다시 펼 수 있음). Thorns_-18_45만 켬
 - 빠른 상승 중 멈춤 수정 (2026-12-07 사용자 "7단계 점프패드 무시구간 100인데 중간에 자꾸 멈춰 다른 점프패드에 영향"): PassThroughAbove — 캐스트가 닿은 점이 몸 가운데보다 위면 통과(기운 점프대 밑면에 미끄러지던 것). RestorePassThrough — 오르는 중에는 발이 윗면 + PassAboveClear(0.3 m) 넘을 때까지 충돌 복원 안 함(막 지난 윗면을 착지로 읽어 무시 구간이 풀리던 것)
+- 타이틀 · 엔딩 · 인게임 UI Pop과 같게 (2026-12-07 사용자 요청 "Pop이랑 같은 타이틀 · 엔딩 · 인게임 UI"): Pop Title.unity · Mountain GameUI의 자리 · 색 · 글자 크기를 그대로 옮김. `Scripts/Game/UIKit.cs`(Pop 색 · 상자 · 버튼, 실행 시 둥근 상자 9-slice) · `KoreanUIFont.cs`(Pop과 같음, OS 맑은 고딕) · `ClearRecord.cs`(mm:ss.ff, 키는 예전 그대로 CarrotDrop.BestMs) · `TitleScreen.cs`([시작] → Drop, [종료], 최고 기록) · `PauseMenu.cs`(Pop과 같은 Esc 일시정지 [돌아가기] [게임 종료], timeScale 0 · 조작 막음 · 타이머 멈춤, R 처음부터는 남김) · RunManager 화면을 실행 시 만듦(Drop 씬은 고치지 않음, EventSystem 없으면 만듦): HUD = Pop 시간 상자(왼쪽 위 250×92) + 같은 모양 상자(깊이 · 당근밭까지 · 우산 상태), 클리어 = Pop 클리어 화면(제목만 "황금 당근!") · 새 기록! · 이번/최고 기록 · [다시 하기] [타이틀로], 구간 이름은 금색 · 페이드. 메뉴 Carrot Drop/Setup/Build Title Scene → `Scenes/Title.unity`(열린 씬은 그대로 두고 덧붙여 만들어 저장), Build Settings 0 Title · 1 Drop(Build Drop Scene도 이 순서를 지킴). 확인: Title → 시작 → Drop HUD · 일시정지 · 돌아가기 · Clear() → 클리어 화면 → 타이틀로, 스크린샷 `Fall/Assets/Screenshots/cd_*.png`
+- 주인공 그래픽 — 토끼 · 우산 · 황금 당근 (2026-12-07 사용자 승인 "Hero first", VARCO 3D 900점 한도 중 800점 씀): VARCO 3D 플로 "CarrotDrop"에서 컨셉 그림(토끼 2장 중 1번 · 우산 · 황금 당근, 장당 50점) → 3D 3개(개당 200점). 토끼는 T포즈로 뽑아 Mixamo 자동 리깅(손가락 없는 25뼈), 우산은 Blender에서 한 메시에 블렌드 셰이프 Closed · Flipped를 만듦(편 모양이 기본), 황금 당근은 그대로
+  - 에셋 `Fall/Assets/_Game/Art/`: `Characters/Rabbit/`(Rabbit_Mixamo.fbx · Textures · Materials · Anim/Rabbit@*.fbx · Rabbit.controller · RabbitModel.prefab · Umbrella/), `Props/GoldenCarrot/`(GoldenCarrot.fbx · GoldenCarrotVisual.prefab · Glow.png), `Shaders/`(Pop의 "Pop/Toon Character" 셰이더를 그대로 복사 + ToonSettings_Rabbit · _Umbrella · _GoldenCarrot.asset), `Resources/HeroArt.asset`
+  - 클립: Idle · Walk · Run · JumpAir · Fall = Pop 날다람쥐의 Mixamo 클립 FBX를 복사(Humanoid라 그대로 맞음), Float(Hanging Idle) · Land(Landing) = Mixamo에서 새로 받음
+  - 코드: `Scripts/Player/RabbitModelVisual.cs`(Animator 상태 Locomotion · Air · Fall · Float · Flail · Land를 CrossFade로 고름, 우산 블렌드 셰이프 · 손 IK · 바라보는 방향 · 착지 찌그러짐. PlayerController 상태만 읽음) · `Scripts/Level/GoldenCarrotVisual.cs`(후광 · 조명 숨쉬기) · `Scripts/Game/HeroArt.cs`(씬이 열릴 때 RabbitVisual · CarrotPickup 아래에 프리팹을 만들어 붙이고 그레이박스 렌더러만 끔 — **Drop 씬은 고치지 않음**, HeroArt.asset의 useHeroArt를 끄면 그레이박스로 돌아감) · `Scripts/Rendering/ToonCharacterSettings.cs` · `Editor/HeroArtSetup.cs` · `Scripts/Dev/HeroArtCheck.cs`(Play 중 상태별 자동 확인 · 캡처)
+  - 메뉴: Carrot Drop/Setup/Build Hero Art(멱등, 프리팹 인스펙터 값은 지킴) · Build Hero Art (reset prefab values) · Apply Toon Settings
+  - 그대로: PlayerController · 캡슐(반지름 0.4 · 키 1.2) · RabbitVisual(빨간 X는 이것이 계속 그림 — 새 우산 위에 뜨게 자리만 옮김) · CarrotPickup · 빌더
+  - 확인(Play, HeroArtCheck): 대기 · 달리기 좌우 · 점프 · 우산 펴고 내려오기 · 활강 좌우 · 접고 낙하 · 착지 · 뒤집힘 · 황금 당근. 그림 `Fall/Assets/Screenshots/cd_art_rabbit_*.png` · `cd_art_carrot*.png`
+  - 확인에서 못 본 것: 점프는 Space 키 흉내가 '이번 프레임에 눌림'으로 읽히지 않아(에디터 Step으로 민 Play) 위쪽 속도를 직접 넣어 Air 자세만 확인함 — 실제 키 점프는 사용자 플레이로 확인 필요. 점프 코드는 고치지 않음
+  - 남은 것: 귀 · 꼬리 뼈 없음(머리 · 엉덩이에 붙어 움직임), 접고 떨어질 때 자세가 엎드린 스카이다이빙 자세(Falling Idle)라 취향 확인 필요, 뒤집혔을 때 전용 허우적 클립 없음(Fall 2.4배속), 기절 동작 없음, 걷기 · 달리기 배속은 눈대중(발 미끄러짐 미확인)
+- 에디터에서도 새 그래픽 · 크기 인스펙터로 (2026-12-07 사용자 "게임 플레이를 누르지 않아도 새로 교체한 리소스로 보이게 해줘" · "RabbitScale이 안보이는데 어디있어?"): `Editor/HeroArtEditPreview.cs` — Play 없이 Scene · Game 뷰에서 토끼(Idle 첫 프레임, 우산 접어 어깨에) · 황금 당근(후광 · 빛)이 보임. 저장되지 않는 사본(HideAndDontSave) + 그레이박스는 Renderer.forceRenderingOff로만 숨김 → **Drop 씬은 dirty가 되지 않고 파일도 그대로**. Play 들어가기 직전에 지우고(실행 시 붙이기는 예전과 같음) 나오면 다시, 씬 열기 · 스크립트 다시 읽기 · 아트 재임포트 · HeroArt 값 변경 때 다시 만듦. 크기는 `Resources/HeroArt.asset`의 rabbitScale(1.6) · umbrellaScale(1.5) · carrotScale(1.7) — 실행 중 · 미리보기 모두 바로 반영, HeroArtSetup 상수는 지우고 이 값을 읽음(Build Hero Art가 덮어쓰지 않음). RabbitModelVisual.SetScales · PoseStatic, GoldenCarrotVisual.SetScale · PoseStatic · model 필드 추가. 메뉴 Carrot Drop/Setup/Refresh Hero Art Edit Preview. 확인: 컴파일 깨끗, 미리보기 그림 `Fall/Assets/Screenshots/cd_art_editmode.png`, 크기 2.4로 바꾸면 바로 커짐 → 되돌림, useHeroArt 끄면 그레이박스, Play 중 토끼 모델 1개(runtime) · 나오면 미리보기 다시, 씬 다시 열기 — 내내 isDirty false
 - 다음: Unity에서 컴파일 확인 → Build Drop Scene → Play로 체크리스트(기획서 15장) 확인 → 사용자 플레이 → 수치 · 배치 조정
+
+- 레벨 그래픽 — 발판 · 장치 · 효과 · 구간 배경 (2026-12-07 사용자 승인, VARCO 3D 3,000점 한도 중 1,200점 씀): 같은 플로 "CarrotDrop"의 y 2500 아래 줄. 타일 텍스처 8장(구름 · 나무껍질 · 사암 · 동굴 돌 · 뿌리 흙 · 점프대 · 널빤지 · 수정, 장당 50점 — 점프대 그림은 이음매 때문에 쓰지 않고 같은 무늬를 코드로 그림), 가시 · 바퀴 컨셉 2장(100점) → 3D 2개(400점), 구간 배경 그림 6장(300점). 컨베이어 · 잎 · 무너짐 금 · 바람/물 줄무늬는 스크립트로 그림(0점)
+  - 방식: 그레이박스 상자는 그대로 두고 렌더러만 `forceRenderingOff`로 숨긴 뒤, `LevelArt (generated)` 아래에 그래픽을 따로 만들어 매 프레임 따라가게 한다 — 콜라이더 · 스크립트 · 씬 파일은 바뀌지 않는다. 붙은 스크립트로 종류를 정함(JumpPad · BlinkingPlatform · CrumblingPlatform · WeakPlatform · ConveyorPlatform · RotatingPlatform · SeesawPlatform · MovingPlatform · UmbrellaHazard · Updraft · AirCurrent, 이름 WheelHub* · Backdrop_* · Wall*), 나머지 단단한 상자는 높이로 고른 구간 발판. 발판은 미터 단위 타일 텍스처 상자 + 윗면 띠(띠 윗면 = 콜라이더 윗면), 점프대는 화살표 타일 × 단계 색, 가시 영역은 덤불 모델로 채움, 바퀴는 칸 각도에 맞춰 도는 모델, 상승기류 · 폭포는 흐르는 줄무늬 판(뒤 + 앞), 배경은 하늘 색 판(z 90) + 구간 그림(z 24, 진짜 깊이 패럴랙스, 경계에서 겹쳐 섞임)
+  - 코드: `Scripts/Game/LevelArt.cs`(Resources 에셋 — 스위치 · 값) · `LevelArtRuntime.cs`(만들기 · 따라가기), `Editor/LevelArtSetup.cs`(메뉴 Carrot Drop/Setup/Build Level Art · reset values), `Editor/LevelArtEditPreview.cs`(Play 없이 미리보기 · 클릭하면 진짜 발판 선택), `Scripts/Dev/LevelArtCheck.cs`(구간 캡처), 셰이더 `Art/Shaders/CarrotDropFlowFx.shader` · `CarrotDropBackdrop.shader`, 툰 설정 `ToonSettings_Level` · `ToonSettings_LevelProp`
+  - 에셋 `Fall/Assets/_Game/Art/Level/`: `Textures/T_*.png` · `Materials/M_LA_*.mat` · `Props/`(Thorns · Wheel fbx/png/prefab) · `Backgrounds/BG_*.png`, `Resources/LevelArt.asset`. 값은 `Docs/BALANCE.md` 5장
+  - 확인(2026-12-07): 편집 모드 · Play 모두 278개 연결, Play 160프레임 동안 보임 동기 어긋남 0 / 4448, 콘솔 오류 없음, 씬 dirty 아님, useLevelArt 끄면 그레이박스로 복귀. 캡처 `Assets/Screenshots/cd_level_edit_*.png` · `cd_level_play_*.png`(각 12장), 전 모습 `cd_level_before_*.png`
+  - 2차(2026-12-07 사용자 피드백, VARCO 0점): 점프대 몸통 = 구간 발판 스킨 + 윗면 띠만 단계 색 · 화살표(LevelArt.asset의 padBodyFromSection · padBandHeight · padArrows · padArrowTile · padTopTint), 상승기류 = 휘어 오르는 바람 줄기(FlowFx 셰이더 _Sway, 재질 M_LA_Updraft · 텍스처 T_WindWisps, LevelArt.updraftMaterial). 바퀴는 그대로. 캡처 다시 찍음 + `cd_level_updraft.png`
+  - 3차(2026-12-07 사용자): 점프대는 다시 몸통 전체 단계 색 + 화살표(padBodyFromSection 끔 — 지형에 묻히면 찾기 어려움). 옵션 · 코드는 남김, 상승기류 바람 모양은 그대로
+  - 4차(2026-12-07 사용자): 점프대 화살표 절반으로(엇갈려 비움, 간격 = padArrowTile) · 화살표가 위로 흐름(padArrowScrollSpeed 0.7 m/s, 툰 셰이더 _ScrollSpeed — 점프대에만 넣음). 편집 미리보기도 움직이게 animateEditPreview(화면을 초당 20번 다시 그림) — 실제 Scene · Game 뷰에서 움직이는지는 눈으로 확인 못 함
+  - 남은 것: 배경 소품(구간마다 흩어 놓는 투명 그림 — 코드 · 값은 있고 그림이 없음), 옆바람 · 잎 · 벌집은 지금 씬에 없어 눈으로 못 봄(벌집은 그래픽 없음 — 그레이박스 그대로), 시소 받침 · 착지 표시는 그레이박스 그대로, 발판 위 장식 소품(풀 · 돌) 없음, 상승기류 줄무늬가 멈춘 그림에서는 비처럼 보임(움직이면 위로 흐름), 넓은 점프대 면이 단조로움, 실제 조작하며 본 것은 아님(캡처로만 확인)
+
+- 사운드 · BGM (2026-12-07 사용자 승인 목록, VARCO Sound 2,450점 씀 — 효과음 생성 37번 × 50 + 음악 3곡 × 200): 클립 43개(효과음 25종 · 발소리 4개 포함, 구간 환경음 6, 음악 3 = 타이틀 · 한 판 루프 · 엔딩, UI 5) `Fall/Assets/_Game/Audio/{Sfx,Ambience,Music,UI}/`. 프롬프트 · 고른 샘플 · fileId는 `Audio/SOUNDS.md`, 원본은 scratchpad에만
+  - 코드 `Scripts/Audio/`: `SoundSet.cs`(에셋 `Resources/SoundSet.asset` — 소리마다 볼륨, 전체/음악/효과/환경/UI 볼륨, useSound, 착지 세기, 점프대 음높이, 자리 소리 거리) · `SoundManager.cs`(실행 시 생김, 씬 넘어도 남음, 원샷 풀 16, 음악 · 환경음 크로스페이드, 일시정지 = AudioListener.pause + 음악 작게) · `SceneSounds.cs`(한 판마다: PlayerController 이벤트와 장치 공개 상태를 듣기만 함, 바퀴 · 컨베이어 · 상승기류 · 옆바람 · 폭포 · 벌집 · 황금 당근에 반복음 — 토끼와의 XY 거리로 크기 · 좌우, 종류마다 가까운 몇 개만) · `UIButtonSound.cs`(모든 Button에 올리기 · 누르기). **기존 스크립트 · 씬은 고치지 않음**
+  - 확인(Play): 컴파일 깨끗, 참조 null 없음, 음악 · 구간 환경음 6 · 구간 차임 · 낙하 바람 · 착지(부드러움/셈) · 점프대 · 깜빡이 · 폭포 · 상승기류 · 바퀴 · 컨베이어 · 당근 · 클리어(팡파르 · 새 기록 · 엔딩 음악) 재생, 콘솔 오류 없음, Drop 씬 dirty 아님
+  - 못 본 것: 키 입력이 없어 점프 · 발소리 · 우산 펴기/접기/뒤집힘 · 활강 바람 · 버튼 · 일시정지 소리는 Play로 못 들어 봄(코드만). 옆바람 · 잎 · 벌집 · 가시는 씬에 없거나 닿지 않아 못 봄. 귀로 들어 본 것은 아님 — 샘플은 파형(길이 · 크기 · 밝기)으로만 골랐음
+- 다음: 사용자가 들어 보고 SoundSet.asset 볼륨 조정 · 마음에 안 드는 소리 다시 뽑기
 
 ## 할 일
 - [ ] 🔴 컴파일 · Drop 씬 만들기 · Play 확인
 - [ ] 🔴 사용자 플레이로 우산 · 활강 수치 맞추기
 - [ ] 🟡 구간별 발판 테마 · 배치 다듬기, 점프대를 밟지 않고 내려가는 길 구간마다 확인
-- [ ] 🟡 타이틀 · 일시정지 메뉴 · 클리어 화면 (Pop에서 가져오기)
-- [ ] 🟡 토끼 모델 · 동작 (VARCO 3D → Blender → Mixamo), 툰 셰이더
-- [ ] 🟡 사운드 · BGM (VARCO Sound)
+- [x] 🟡 타이틀 · 일시정지 메뉴 · 클리어 화면 (Pop에서 가져오기)
+- [x] 🟡 토끼 모델 · 동작 (VARCO 3D → Blender → Mixamo), 툰 셰이더 — 2026-12-07 토끼 · 우산 · 황금 당근 연결. 남은 다듬기는 위 '주인공 그래픽' 항목의 '남은 것'
+- [ ] 🟢 레벨 그래픽 다듬기: 배경 소품 그림, 벌집 · 시소 받침 그래픽, 발판 장식, 상승기류 모양
+- [ ] 🟢 토끼 다듬기: 귀 · 꼬리 흔들림, 뒤집힘 전용 동작, 기절, 낙하 자세 · 배속 조정
+- [x] 🟡 사운드 · BGM (VARCO Sound) — 2026-12-07 연결, 볼륨 다듬기는 사용자 청취 뒤
 - [ ] 🟢 모바일 터치
