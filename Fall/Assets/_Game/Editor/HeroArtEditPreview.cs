@@ -38,7 +38,22 @@ namespace Carrot.EditorTools
             Schedule(true);
         }
 
-        static bool CanPreview => !EditorApplication.isPlayingOrWillChangePlaymode;
+        // 편집 중 미리보기를 켤지 (EditorPrefs, 기본 꺼짐). Play · 빌드에서 HeroArt.AttachAll이 붙이는 모델은 이 값과 상관없다.
+        const string PrefKey = "Carrot.HeroArtEditPreview";
+        const string ToggleMenu = "Carrot Drop/Setup/Hero Art Edit Preview (Scene view)";
+        public static bool Enabled
+        {
+            get => EditorPrefs.GetBool(PrefKey, false);
+            set { EditorPrefs.SetBool(PrefKey, value); if (value) Schedule(true); else if (!EditorApplication.isPlayingOrWillChangePlaymode) RemoveAll(); }
+        }
+
+        [MenuItem(ToggleMenu)]
+        static void ToggleEnabled() => Enabled = !Enabled;
+
+        [MenuItem(ToggleMenu, true)]
+        static bool ToggleEnabledValidate() { Menu.SetChecked(ToggleMenu, Enabled); return true; }
+
+        static bool CanPreview => Enabled && !EditorApplication.isPlayingOrWillChangePlaymode;
 
         static void OnPlayMode(PlayModeStateChange s)
         {
@@ -60,13 +75,17 @@ namespace Carrot.EditorTools
             _scheduled = false;
             bool full = _full;
             _full = false;
-            if (!CanPreview) return;
+            if (!CanPreview)
+            {
+                if (full && !Enabled && !EditorApplication.isPlayingOrWillChangePlaymode) RemoveAll();   // 꺼진 뒤 남은 미리보기를 치운다
+                return;
+            }
             if (full) RemoveAll();
             Ensure();
         }
 
         [MenuItem("Carrot Drop/Setup/Refresh Hero Art Edit Preview")]
-        public static void RefreshMenu() { RemoveAll(); Ensure(); }
+        public static void RefreshMenu() { RemoveAll(); if (CanPreview) Ensure(); }
 
         static IEnumerable<Scene> LoadedScenes()
         {

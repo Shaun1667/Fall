@@ -33,10 +33,27 @@ namespace Carrot.EditorTools
             LevelArt.Changed += Schedule;
             EditorApplication.update += Update;
             Selection.selectionChanged += RedirectSelection;
-            Schedule();
+            if (Enabled) Schedule();
+            else EditorApplication.delayCall += () => { if (!Enabled && !EditorApplication.isPlayingOrWillChangePlaymode) LevelArtRuntime.RemoveAll(); };
         }
 
-        static bool CanPreview => !EditorApplication.isPlayingOrWillChangePlaymode;
+        // 편집 중 미리보기를 켤지 (EditorPrefs, 기본 꺼짐). 꺼져 있으면 Scene 뷰에 그래픽을 만들지 않아 그레이박스를 자유롭게 옮길 수 있다.
+        // Play · 빌드에서 LevelArt.Boot가 붙이는 그래픽은 이 값과 상관없다.
+        const string PrefKey = "Carrot.LevelArtEditPreview";
+        const string ToggleMenu = "Carrot Drop/Setup/Level Art Edit Preview (Scene view)";
+        public static bool Enabled
+        {
+            get => EditorPrefs.GetBool(PrefKey, false);
+            set { EditorPrefs.SetBool(PrefKey, value); if (value) Schedule(); else if (!EditorApplication.isPlayingOrWillChangePlaymode) LevelArtRuntime.RemoveAll(); }
+        }
+
+        [MenuItem(ToggleMenu)]
+        static void ToggleEnabled() => Enabled = !Enabled;
+
+        [MenuItem(ToggleMenu, true)]
+        static bool ToggleEnabledValidate() { Menu.SetChecked(ToggleMenu, Enabled); return true; }
+
+        static bool CanPreview => Enabled && !EditorApplication.isPlayingOrWillChangePlaymode;
 
         static void OnPlayMode(PlayModeStateChange s)
         {
