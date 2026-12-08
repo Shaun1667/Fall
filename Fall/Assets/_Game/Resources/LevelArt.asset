@@ -1,0 +1,194 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb1b4fe28d8566745801572c65d3712f, type: 3}
+  m_Name: LevelArt
+  m_EditorClassIdentifier: Assembly-CSharp::Carrot.Game.LevelArt
+  useLevelArt: 1
+  platforms: 1
+  effects: 1
+  backgrounds: 1
+  skins:
+  - key: Cloud
+    body: {fileID: 2100000, guid: 6fa96636072b2874eb08262cde6a1072, type: 2}
+    cap: {fileID: 2100000, guid: 5339f93f685e96a438f4ceb714732123, type: 2}
+    tile: 3
+    capHeight: 0.24
+    capOverhang: 0.07
+  - key: Wood
+    body: {fileID: 2100000, guid: a676c4410fd92464b99d9aaa76a839ae, type: 2}
+    cap: {fileID: 2100000, guid: e84adea65aee76b4f977444a08539142, type: 2}
+    tile: 2.5
+    capHeight: 0.2
+    capOverhang: 0.07
+  - key: Canyon
+    body: {fileID: 2100000, guid: a52fa6cc7e3287e47949bfcfd95c97b3, type: 2}
+    cap: {fileID: 2100000, guid: e1e81ac46cb57b847864b228e6ab414a, type: 2}
+    tile: 3
+    capHeight: 0.2
+    capOverhang: 0.07
+  - key: Stone
+    body: {fileID: 2100000, guid: cab097c05e1f5b349afb9b7c6adfed38, type: 2}
+    cap: {fileID: 2100000, guid: aa7fde9b321d7a64c8a7340da0a17a6b, type: 2}
+    tile: 3
+    capHeight: 0.2
+    capOverhang: 0.07
+  - key: Root
+    body: {fileID: 2100000, guid: 0506baf05fae8fa4a975449fcb6c1edb, type: 2}
+    cap: {fileID: 2100000, guid: deaabe7466c709446b14a5209b320004, type: 2}
+    tile: 3
+    capHeight: 0.2
+    capOverhang: 0.07
+  - key: Field
+    body: {fileID: 2100000, guid: 0e1e829c2861f2e439f4b2147cb9d03a, type: 2}
+    cap: {fileID: 2100000, guid: 1608a0fde93d801498ec8b9aae1e275a, type: 2}
+    tile: 3
+    capHeight: 0.3
+    capOverhang: 0.07
+  - key: Pad
+    body: {fileID: 2100000, guid: 99b68c07b9ee7594ca6d3358d4c7530f, type: 2}
+    cap: {fileID: 2100000, guid: e65e2292634221d4780de83687c31d3b, type: 2}
+    tile: 3
+    capHeight: 0.16
+    capOverhang: 0.07
+  - key: Blink
+    body: {fileID: 2100000, guid: a395bdf89a3c2f944805ac5cb8f7c577, type: 2}
+    cap: {fileID: 2100000, guid: b834af11d28de9042b8e05e1fd358fb3, type: 2}
+    tile: 2
+    capHeight: 0.12
+    capOverhang: 0.07
+  - key: Crumble
+    body: {fileID: 2100000, guid: 0f36fd00da9588d4c8b94720f9a4b748, type: 2}
+    cap: {fileID: 0}
+    tile: 2.5
+    capHeight: 0.2
+    capOverhang: 0.07
+  - key: Leaf
+    body: {fileID: 2100000, guid: d2d0618f51dc32e43a188c69e497f2fe, type: 2}
+    cap: {fileID: 0}
+    tile: 2
+    capHeight: 0.2
+    capOverhang: 0.07
+  - key: Conveyor
+    body: {fileID: 2100000, guid: 5efa6c513e031324f96a593d6aaa4b4c, type: 2}
+    cap: {fileID: 0}
+    tile: 1
+    capHeight: 0.2
+    capOverhang: 0.07
+  - key: Mover
+    body: {fileID: 2100000, guid: 0f83b11689c39ee4ea58d3a8c015419c, type: 2}
+    cap: {fileID: 2100000, guid: 9bbe4339bcb03cf4c8cee5a5317da17f, type: 2}
+    tile: 2
+    capHeight: 0.14
+    capOverhang: 0.07
+  - key: Seesaw
+    body: {fileID: 2100000, guid: 75b0bc034c0ffa84b996c9a25f057bbe, type: 2}
+    cap: {fileID: 0}
+    tile: 2
+    capHeight: 0.2
+    capOverhang: 0.07
+  - key: Spinner
+    body: {fileID: 2100000, guid: 66a28fe33e506bd4b872c104064baaea, type: 2}
+    cap: {fileID: 0}
+    tile: 2
+    capHeight: 0.2
+    capOverhang: 0.07
+  - key: Flip
+    body: {fileID: 2100000, guid: afa70cac4612c0d4b86742d7c0093a28, type: 2}
+    cap: {fileID: 0}
+    tile: 2
+    capHeight: 0.2
+    capOverhang: 0.07
+  - key: Wall
+    body: {fileID: 2100000, guid: d5d17112362ed6f439c38016228f2cb3, type: 2}
+    cap: {fileID: 0}
+    tile: 4
+    capHeight: 0.2
+    capOverhang: 0.07
+  sections:
+  - name: "1 \xB7 \uAD6C\uB984 \uB9C8\uC744"
+    topY: 225
+    ledgeSkin: Cloud
+    skyColor: {r: 0.62, g: 0.8, b: 0.95, a: 1}
+    backdrop: {fileID: 2800000, guid: 5b622dd7e1bb7e843b45e84f98bce404, type: 3}
+    backdropTint: {r: 1.3, g: 1.3, b: 1.3, a: 1}
+    props: []
+  - name: "2 \xB7 \uB098\uBB34 \uAF2D\uB300\uAE30 \uC232"
+    topY: 170
+    ledgeSkin: Wood
+    skyColor: {r: 0.34, g: 0.5, b: 0.4, a: 1}
+    backdrop: {fileID: 2800000, guid: 760cc388f7d761042b1da1af1c531d67, type: 3}
+    backdropTint: {r: 1, g: 1, b: 1, a: 1}
+    props: []
+  - name: "3 \xB7 \uBC14\uB78C \uD611\uACE1"
+    topY: 130
+    ledgeSkin: Canyon
+    skyColor: {r: 0.8, g: 0.62, b: 0.48, a: 1}
+    backdrop: {fileID: 2800000, guid: b44ec4be98172f24c9d827d919d12e1e, type: 3}
+    backdropTint: {r: 1, g: 1, b: 1, a: 1}
+    props: []
+  - name: "4 \xB7 \uD3ED\uD3EC \uB3D9\uAD74"
+    topY: 90
+    ledgeSkin: Stone
+    skyColor: {r: 0.2, g: 0.3, b: 0.38, a: 1}
+    backdrop: {fileID: 2800000, guid: 551c9261e107f50419f3cd712e6ef43b, type: 3}
+    backdropTint: {r: 1, g: 1, b: 1, a: 1}
+    props: []
+  - name: "5 \xB7 \uB2F9\uADFC \uBFCC\uB9AC \uB3D9\uAD74"
+    topY: 50
+    ledgeSkin: Root
+    skyColor: {r: 0.25, g: 0.18, b: 0.14, a: 1}
+    backdrop: {fileID: 2800000, guid: 119abe6ed6cd99947b17c1ddb319464a, type: 3}
+    backdropTint: {r: 1, g: 1, b: 1, a: 1}
+    props: []
+  - name: "\uD669\uAE08 \uB2F9\uADFC\uBC2D"
+    topY: 10
+    ledgeSkin: Field
+    skyColor: {r: 0.42, g: 0.32, b: 0.14, a: 1}
+    backdrop: {fileID: 2800000, guid: 166dfd475ab114948ad0e3b5cbf7c0f8, type: 3}
+    backdropTint: {r: 1, g: 1, b: 1, a: 1}
+    props: []
+  mapBottom: -6
+  padColorLift: 0.1
+  padBodyFromSection: 0
+  padBandHeight: 0.25
+  padBandOverhang: 0.08
+  padArrows: 1
+  padArrowTile: 3
+  padTopTint: {r: 1, g: 1, b: 1, a: 1}
+  thornsPrefab: {fileID: 3401506144355804829, guid: aa8826fcfe4e93d47b8c610241289b92, type: 3}
+  thornSpacing: 3
+  thornSize: 1.35
+  wheelPrefab: {fileID: 555483033740280150, guid: f03f933d8c94a3f4eb87f5f47a71404a, type: 3}
+  wheelScale: 1
+  wheelTint: {r: 0.45, g: 0.44, b: 0.5, a: 1}
+  windMaterial: {fileID: 2100000, guid: 0d4a11c997a53fe4a86c062e5631082b, type: 2}
+  updraftMaterial: {fileID: 2100000, guid: e5bd9d3e6f253234285cc86d0c852cee, type: 2}
+  waterMaterial: {fileID: 2100000, guid: bc6c2b8bdc820b04c911f85795e3eee8, type: 2}
+  updraftColor: {r: 0.8, g: 1, b: 0.95, a: 0.5}
+  crosswindColor: {r: 1, g: 1, b: 1, a: 0.5}
+  waterColor: {r: 0.45, g: 0.75, b: 1, a: 0.6}
+  updraftFlowSpeed: 5
+  crosswindFlowSpeed: 7
+  waterFlowSpeed: 9
+  waterFrontAlpha: 0.18
+  backdropMaterial: {fileID: 2100000, guid: 4c5a94582b91e9a40939bcccdf83184c, type: 2}
+  backdropZ: 24
+  backdropOverlap: 9
+  backdropBrightness: 0.72
+  backdropDesaturate: 0.35
+  backdropHaze: 0.25
+  skyZ: 90
+  propZ: {x: 7, y: 16}
+  propsPerSection: 7
+  propHeight: {x: 9, y: 16}
+  propTint: {r: 0.55, g: 0.56, b: 0.62, a: 1}
+  propSeed: 7
