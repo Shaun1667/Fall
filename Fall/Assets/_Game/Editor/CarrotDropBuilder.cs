@@ -188,10 +188,8 @@ namespace Carrot.EditorTools
             };
 
             EditorSceneManager.SaveScene(scene, ScenePath);
-            var list = new List<EditorBuildSettingsScene> { new EditorBuildSettingsScene(ScenePath, true) };
-            foreach (var s in EditorBuildSettings.scenes)
-                if (s.path != ScenePath) list.Add(s);
-            EditorBuildSettings.scenes = list.ToArray();
+            // Build Settings: Title(있으면) 0 · Drop 1 (2026-12-07 타이틀 씬 추가)
+            TitleSceneBuilder.SetBuildScenes();
             AssetDatabase.SaveAssets();
             Debug.Log("[CarrotDrop] Drop 씬을 만들었습니다: " + ScenePath);
         }
