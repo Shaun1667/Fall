@@ -1,0 +1,213 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6096d2a934624fb485b6a2d99971b24c, type: 3}
+  m_Name: SoundSet
+  m_EditorClassIdentifier: 
+  useSound: 1
+  masterVolume: 1
+  musicVolume: 0.5
+  sfxVolume: 0.9
+  ambienceVolume: 0.45
+  uiVolume: 0.8
+  titleMusic: {fileID: 8300000, guid: d11811b921c24891a49e4f5e0f079fa1, type: 3}
+  gameplayMusic: {fileID: 8300000, guid: 91c0cd285f2e43ab82788c4957ae9697, type: 3}
+  clearMusic: {fileID: 8300000, guid: 18497e48900b4b598c2cf372fbaf5724, type: 3}
+  musicFade: 1.2
+  musicPausedScale: 0.4
+  clearMusicDelay: 3.2
+  sectionAmbience:
+  - clip: {fileID: 8300000, guid: 227a170270364564b7c2f2f550214d16, type: 3}
+    volume: 0.8
+  - clip: {fileID: 8300000, guid: 65d3bb2685704a15b685dbfbd851c034, type: 3}
+    volume: 1.0
+  - clip: {fileID: 8300000, guid: b5eff5fa573e4c4d872ce49991aea81d, type: 3}
+    volume: 0.8
+  - clip: {fileID: 8300000, guid: e3a300b67fed42b89703863f01e015dd, type: 3}
+    volume: 0.85
+  - clip: {fileID: 8300000, guid: 4bf212ff051842a8ac18da6dde37cc10, type: 3}
+    volume: 0.85
+  - clip: {fileID: 8300000, guid: 7c93ce097a8244cf933a9aaad5dfb98b, type: 3}
+    volume: 1.0
+  ambienceFade: 2.5
+  footstep:
+    clips:
+    - {fileID: 8300000, guid: d553c324773341d0b9e01046158d6d40, type: 3}
+    - {fileID: 8300000, guid: 234a4bb439ea49c9ac416484792ee49e, type: 3}
+    - {fileID: 8300000, guid: 33f674195f864a22a918af32a6dc4721, type: 3}
+    - {fileID: 8300000, guid: 1921dc65667b4367a6b28398e5e333f2, type: 3}
+    volume: 0.45
+    pitchJitter: 0.08
+  footstepInterval: 0.27
+  jump:
+    clips:
+    - {fileID: 8300000, guid: 551349d1f31e4507a99dfe620a7fcc9b, type: 3}
+    volume: 0.6
+    pitchJitter: 0.06
+  landSoft:
+    clips:
+    - {fileID: 8300000, guid: 869dab6efdc848f1a955d2a76c74c9d4, type: 3}
+    volume: 0.45
+    pitchJitter: 0.06
+  landHard:
+    clips:
+    - {fileID: 8300000, guid: cbbbb6d5ab224f93bf3f98b931d3718c, type: 3}
+    volume: 0.5
+    pitchJitter: 0.05
+  hardLandingSpeed: 13
+  minLandingSpeed: 1.5
+  umbrellaOpen:
+    clips:
+    - {fileID: 8300000, guid: 53b4885c096c4ac9b0a68b4bbc97ed24, type: 3}
+    volume: 0.7
+    pitchJitter: 0.06
+  umbrellaClose:
+    clips:
+    - {fileID: 8300000, guid: fe6733eb507c462492afa39d81d25c08, type: 3}
+    volume: 0.6
+    pitchJitter: 0.06
+  umbrellaFlip:
+    clips:
+    - {fileID: 8300000, guid: a70d683d5a5a428ab35fcce70fcc86f7, type: 3}
+    volume: 0.85
+    pitchJitter: 0.03
+  fallWind:
+    clip: {fileID: 8300000, guid: 64e6bab3dbad4a27bba3f32d5eea0d75, type: 3}
+    volume: 0.45
+  fallWindMinSpeed: 4
+  fallWindFullSpeed: 18
+  glideWind:
+    clip: {fileID: 8300000, guid: 5008d1aaee474e3b9cfa2727f0aa7ea3, type: 3}
+    volume: 0.3
+  jumpPad:
+    clips:
+    - {fileID: 8300000, guid: b6fd8bad9cc14cdb930437c5deb7a569, type: 3}
+    volume: 0.95
+    pitchJitter: 0.02
+  jumpPadPitchLevel1: 0.8
+  jumpPadPitchLevel7: 1.45
+  crumbleShake:
+    clips:
+    - {fileID: 8300000, guid: cff9e760e1494a848d072b889be9b554, type: 3}
+    volume: 0.55
+    pitchJitter: 0.04
+  crumbleCollapse:
+    clips:
+    - {fileID: 8300000, guid: 51a4ff3bb2664d199541d84d6ee4bbcf, type: 3}
+    volume: 0.55
+    pitchJitter: 0.04
+  platformRespawn:
+    clips:
+    - {fileID: 8300000, guid: 5a17089328e34bdb907058f42fa85676, type: 3}
+    volume: 0.45
+    pitchJitter: 0.04
+  leafBreak:
+    clips:
+    - {fileID: 8300000, guid: 0e1c803352214a5aa2b471cea0e9c152, type: 3}
+    volume: 0.7
+    pitchJitter: 0.04
+  blinkChime:
+    clips:
+    - {fileID: 8300000, guid: 3e4ce093485145058d72d3d9c4deca59, type: 3}
+    volume: 0.35
+    pitchJitter: 0.02
+  blinkPitchOn: 1.25
+  blinkPitchOff: 0.85
+  seesawCreak:
+    clips:
+    - {fileID: 8300000, guid: afeab3037a9c4088bf62cf508bef91f0, type: 3}
+    volume: 0.6
+    pitchJitter: 0.06
+  thornScrape:
+    clips:
+    - {fileID: 8300000, guid: 102dade30f7144d7941d56e1b44068b6, type: 3}
+    volume: 0.65
+    pitchJitter: 0.04
+  deviceHearRadius: 9
+  wheel:
+    clip: {fileID: 8300000, guid: dad78b49468c4e80a299447eea94a95b, type: 3}
+    volume: 0.55
+    innerRadius: 2
+    outerRadius: 16
+    maxVoices: 2
+  conveyor:
+    clip: {fileID: 8300000, guid: 4d305fa95b5b4a55b861c538ede5bc24, type: 3}
+    volume: 0.35
+    innerRadius: 1.5
+    outerRadius: 12
+    maxVoices: 1
+  updraft:
+    clip: {fileID: 8300000, guid: 7615f7b41e9942a9821b876568055856, type: 3}
+    volume: 0.4
+    innerRadius: 1
+    outerRadius: 12
+    maxVoices: 2
+  crosswind:
+    clip: {fileID: 8300000, guid: 4c5ccf00e0cf4fa4afbed51ac6e3b249, type: 3}
+    volume: 0.4
+    innerRadius: 1
+    outerRadius: 14
+    maxVoices: 2
+  waterfall:
+    clip: {fileID: 8300000, guid: 2a422dbae4604c9589b4a19fbd37a38f, type: 3}
+    volume: 0.6
+    innerRadius: 1
+    outerRadius: 20
+    maxVoices: 2
+  hive:
+    clip: {fileID: 8300000, guid: a204d399379e4185b33e3f8826e2f74f, type: 3}
+    volume: 0.55
+    innerRadius: 1.5
+    outerRadius: 12
+    maxVoices: 1
+  carrot:
+    clip: {fileID: 8300000, guid: 7381ea8795da4b8fb04200145a250e84, type: 3}
+    volume: 0.7
+    innerRadius: 2
+    outerRadius: 22
+    maxVoices: 1
+  spatialPanWidth: 0.6
+  carrotPickup:
+    clips:
+    - {fileID: 8300000, guid: b264647d58d7434991b0bff9a8ae958b, type: 3}
+    volume: 0.9
+    pitchJitter: 0
+  clearFanfare:
+    clips:
+    - {fileID: 8300000, guid: 17deb2bc47f64d59a7c9f9699e79436c, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+  newRecord:
+    clips:
+    - {fileID: 8300000, guid: 63f32f36191e4c63abb8328d47559529, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+  newRecordDelay: 1.6
+  buttonHover:
+    clips:
+    - {fileID: 8300000, guid: 28e8824e981b4abb8842188596dcda81, type: 3}
+    volume: 0.35
+    pitchJitter: 0.05
+  buttonClick:
+    clips:
+    - {fileID: 8300000, guid: 6ca4aaf341c946b0b8590d1afb0f4bfc, type: 3}
+    volume: 0.7
+    pitchJitter: 0.04
+  pause:
+    clips:
+    - {fileID: 8300000, guid: 1d5dd0f953554d038ccbd5032acae1dd, type: 3}
+    volume: 0.6
+    pitchJitter: 0
+  sectionChime:
+    clips:
+    - {fileID: 8300000, guid: ced26d1c888b44cba260fb476cf4907f, type: 3}
+    volume: 0.55
+    pitchJitter: 0
